@@ -16,6 +16,7 @@ func UserRouter(r *gin.RouterGroup) {
 	r.GET("/detail", middleware.AuthMiddleware, app.UserDetailView)
 	r.GET("/base", app.UserBaseInfoView)
 	r.PUT("pwd", middleware.AuthMiddleware, app.UpdatePWDView)
+	r.PUT("pwd/reset", middleware.EmailMiddleWare, app.ResetPWDView)
 
 	er := r.Group("/email")
 	er.POST("/send", middleware.CaptchaMiddleware, app.SendEmailView)

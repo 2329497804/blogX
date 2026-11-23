@@ -55,6 +55,13 @@ func (UserApi) SendEmailView(c *gin.Context) {
 		}
 		err = email_service.SendRegisterCode(req.Email, code)
 	case typeResetPWD:
+		// 查询邮箱是否存在
+		var m models.UserModel
+		err = global.DB.Take(&m, "email = ?", req.Email).Error
+		if err != nil { // 邮箱不存在
+			res.FailWithMsg("该邮箱不存在", c)
+			return
+		}
 		err = email_service.SendResetPWDCode(req.Email, code)
 	}
 	if err != nil {
