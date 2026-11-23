@@ -30,13 +30,13 @@ type UserDetailResponse struct {
 }
 
 func (UserApi) UserDetailView(c *gin.Context) {
-	claims, err := jwts.GetClaims(c)
-	if err != nil {
-		res.FailWithError(err, c)
+	claims, ok := jwts.GetClaims(c)
+	if !ok {
+		res.FailNotLogin(c)
 		return
 	}
 	var m models.UserModel
-	err = global.DB.Preload("UserConfModel").Take(&m, claims.UserID).Error
+	err := global.DB.Preload("UserConfModel").Take(&m, claims.UserID).Error
 	if err != nil {
 		res.FailWithMsg("用户不存在", c)
 		return

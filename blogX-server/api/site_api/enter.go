@@ -41,11 +41,7 @@ func (SiteApi) SiteInfoView(c *gin.Context) {
 	}
 
 	// 判断是否为管理员
-	ok, err := isAdmin(c)
-	if err != nil {
-		res.FailWithError(err, c)
-		return
-	}
+	ok := isAdmin(c)
 	if !ok {
 		res.FailWithMsg("权限不足", c)
 	}
@@ -77,15 +73,15 @@ func (SiteApi) SiteInfoView(c *gin.Context) {
 	return
 }
 
-func isAdmin(c *gin.Context) (bool, error) {
-	claims, err := jwts.GetClaims(c)
-	if err != nil {
-		return false, err
+func isAdmin(c *gin.Context) bool {
+	claims, ok := jwts.GetClaims(c)
+	if !ok {
+		return false
 	}
 	if claims.Role != enum.AdminRole {
-		return false, nil
+		return false
 	}
-	return true, nil
+	return true
 }
 
 // SiteInfoQQView QQ登陆地址

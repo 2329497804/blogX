@@ -188,8 +188,8 @@ func (ac *ActionLog) Save() {
 	ip := ac.c.ClientIP()
 	addr := core.GetIPAddr(ip)
 	userID := uint(0)
-	claims, err := jwts.GetClaims(ac.c)
-	if err == nil {
+	claims, ok := jwts.GetClaims(ac.c)
+	if ok {
 		userID = claims.UserID
 	}
 	log := models.LogModel{
@@ -201,7 +201,7 @@ func (ac *ActionLog) Save() {
 		IP:      ip,
 		Addr:    addr,
 	}
-	err = global.DB.Create(&log).Error
+	err := global.DB.Create(&log).Error
 	if err != nil {
 		logrus.Errorf("日志创建失败: %s", err)
 	}

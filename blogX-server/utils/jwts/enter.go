@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/2329497804/blogX-server/global"
+	"github.com/2329497804/blogX-server/models"
 	"github.com/2329497804/blogX-server/models/enum"
 	"github.com/gin-gonic/gin"
 
@@ -22,6 +23,11 @@ type Claims struct {
 type MyClaims struct {
 	Claims
 	jwt.StandardClaims
+}
+
+func (c *MyClaims) GetUser() (u models.UserModel, err error) {
+	err = global.DB.Take(&u, c.UserID).Error
+	return u, err
 }
 
 func GetToken(claims Claims) (string, error) {
@@ -72,7 +78,15 @@ func GetTokenByGin(c *gin.Context) string {
 	return token
 }
 
-func GetClaims(c *gin.Context) (MyClaims, error) {
+func GetClaims(c *gin.Context) (MyClaims, bool) {
+	claims, ok := c.Get("claims")
+	if !ok {
+		return MyClaims{}, false
+	}
+	return claims.(MyClaims), true
+}
+
+func ParseTokenByGin(c *gin.Context) (MyClaims, error) {
 	token := GetTokenByGin(c)
 	return ParseToken(token)
 }

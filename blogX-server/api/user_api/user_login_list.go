@@ -34,10 +34,9 @@ func (UserApi) UserLoginListView(c *gin.Context) {
 		return
 	}
 
-	claims, err := jwts.GetClaims(c)
-	if err != nil {
-		logrus.Errorf("获取claims失败: %s", err)
-		res.FailWithMsg("查询登录列表失败", c)
+	claims, ok := jwts.GetClaims(c)
+	if !ok {
+		res.FailNotLogin(c)
 		return
 	}
 	if claims.Role == enum.UserRole {
@@ -45,7 +44,7 @@ func (UserApi) UserLoginListView(c *gin.Context) {
 	}
 	query := global.DB.Where("")
 	if req.StartTime != "" {
-		_, err = time.Parse("2006-01-02 15:04:05", req.StartTime)
+		_, err := time.Parse("2006-01-02 15:04:05", req.StartTime)
 		if err != nil {
 			res.FailWithMsg("开始时间格式错误", c)
 			return
@@ -53,7 +52,7 @@ func (UserApi) UserLoginListView(c *gin.Context) {
 		query = query.Where("created_at >= ?", req.StartTime)
 	}
 	if req.EndTime != "" {
-		_, err = time.Parse("2006-01-02 15:04:05", req.EndTime)
+		_, err := time.Parse("2006-01-02 15:04:05", req.EndTime)
 		if err != nil {
 			res.FailWithMsg("截止时间格式错误", c)
 			return

@@ -67,3 +67,7 @@ func FailWithError(err error, c *gin.Context) {
 	data, msg := validate.ValidateError(err)
 	Response{FailValidCode, msg, data}.Json(c)
 }
+
+func FailNotLogin(c *gin.Context) {
+	FailWithMsg("请登录", c)
+}

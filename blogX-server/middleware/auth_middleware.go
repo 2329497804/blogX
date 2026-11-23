@@ -20,11 +20,10 @@ func AuthMiddleware(c *gin.Context) {
 func AdminMiddleware(c *gin.Context) {
 	var claims jwts.MyClaims
 
-	if v, ok := c.Get("claims"); ok {
+	if v, ok := jwts.GetClaims(c); ok {
 		// 已经经过AuthMiddleware 复用
-		claims = v.(jwts.MyClaims)
+		claims = v
 	} else {
-		var ok bool
 		claims, ok = authenticate(c)
 		if !ok {
 			return
@@ -47,7 +46,7 @@ func authenticate(c *gin.Context) (jwts.MyClaims, bool) {
 		return jwts.MyClaims{}, false
 	}
 
-	claims, err := jwts.GetClaims(c)
+	claims, err := jwts.ParseTokenByGin(c)
 	if err != nil {
 		res.FailWithError(err, c)
 		c.Abort()
