@@ -25,6 +25,13 @@ func SendResetPWDCode(to, code string) error {
 	return SendEmail(to, sub, text)
 }
 
+func SendLinkEmailCode(to, code string) error {
+	c := global.Config.Email
+	sub := fmt.Sprintf("【%s】邮箱绑定", c.SendNickName)
+	text := fmt.Sprintf("你正在进行邮箱绑定, 验证码: %s (10分钟内有效)", code)
+	return SendEmail(to, sub, text)
+}
+
 func SendEmail(to, sub, text string) error {
 	c := global.Config.Email
 	e := &email.Email{

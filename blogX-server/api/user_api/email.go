@@ -21,10 +21,11 @@ const (
 	_ int8 = iota
 	typeRegister
 	typeResetPWD
+	typeLinkEmail
 )
 
 type SendEmailRequest struct {
-	Type  int8   `json:"type" binding:"required"` // 1 注册 2 重置密码
+	Type  int8   `json:"type" binding:"required,oneof=1 2 3"` // 1 注册 2 重置密码 3 绑定邮箱
 	Email string `json:"email" binding:"required"`
 }
 type SendEmailResponse struct {
@@ -63,6 +64,15 @@ func (UserApi) SendEmailView(c *gin.Context) {
 			return
 		}
 		err = email_service.SendResetPWDCode(req.Email, code)
+	case typeLinkEmail:
+		// 查询邮箱是否注册
+		var m models.UserModel
+		err = global.DB.Take(&m, "email = ?", req.Email).Error
+		if err == nil { // 邮箱已存在
+			res.FailWithMsg("该邮箱已绑定", c)
+			return
+		}
+		err = email_service.SendLinkEmailCode(req.Email, code)
 	}
 	if err != nil {
 		logrus.Errorf("邮件发送失败 %s", err)

@@ -21,4 +21,5 @@ func UserRouter(r *gin.RouterGroup) {
 	er := r.Group("/email")
 	er.POST("/send", middleware.CaptchaMiddleware, app.SendEmailView)
 	er.POST("", middleware.EmailMiddleWare, app.RegisterUserEmailView)
+	er.PUT("/link", middleware.AuthMiddleware, middleware.EmailMiddleWare, app.UserLinkEmailView)
 }
