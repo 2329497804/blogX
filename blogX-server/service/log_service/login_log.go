@@ -16,7 +16,7 @@ func NewLoginSuccess(c *gin.Context, loginType enum.LoginType) {
 
 	userID := uint(0)
 	userName := ""
-	claims, err := jwts.ParseTokenByGin(c)
+	claims, err := jwts.GetClaims(c)
 	if err == nil {
 		userID = claims.UserID
 		userName = claims.Username

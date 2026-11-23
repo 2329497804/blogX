@@ -30,7 +30,7 @@ type UserDetailResponse struct {
 }
 
 func (UserApi) UserDetailView(c *gin.Context) {
-	claims, err := jwts.ParseTokenByGin(c)
+	claims, err := jwts.GetClaims(c)
 	if err != nil {
 		res.FailWithError(err, c)
 		return

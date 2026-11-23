@@ -72,7 +72,7 @@ func GetTokenByGin(c *gin.Context) string {
 	return token
 }
 
-func ParseTokenByGin(c *gin.Context) (MyClaims, error) {
+func GetClaims(c *gin.Context) (MyClaims, error) {
 	token := GetTokenByGin(c)
 	return ParseToken(token)
 }

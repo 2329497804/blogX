@@ -188,7 +188,7 @@ func (ac *ActionLog) Save() {
 	ip := ac.c.ClientIP()
 	addr := core.GetIPAddr(ip)
 	userID := uint(0)
-	claims, err := jwts.ParseTokenByGin(ac.c)
+	claims, err := jwts.GetClaims(ac.c)
 	if err == nil {
 		userID = claims.UserID
 	}

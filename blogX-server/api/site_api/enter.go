@@ -78,7 +78,7 @@ func (SiteApi) SiteInfoView(c *gin.Context) {
 }
 
 func isAdmin(c *gin.Context) (bool, error) {
-	claims, err := jwts.ParseTokenByGin(c)
+	claims, err := jwts.GetClaims(c)
 	if err != nil {
 		return false, err
 	}

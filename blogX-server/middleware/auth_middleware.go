@@ -47,7 +47,7 @@ func authenticate(c *gin.Context) (jwts.MyClaims, bool) {
 		return jwts.MyClaims{}, false
 	}
 
-	claims, err := jwts.ParseTokenByGin(c)
+	claims, err := jwts.GetClaims(c)
 	if err != nil {
 		res.FailWithError(err, c)
 		c.Abort()
