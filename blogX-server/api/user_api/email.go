@@ -8,6 +8,7 @@ import (
 	"github.com/2329497804/blogX-server/models"
 	"github.com/2329497804/blogX-server/models/enum"
 	"github.com/2329497804/blogX-server/service/email_service"
+	"github.com/2329497804/blogX-server/service/user_service"
 	"github.com/2329497804/blogX-server/utils/emails"
 	"github.com/2329497804/blogX-server/utils/jwts"
 	"github.com/2329497804/blogX-server/utils/pwd"
@@ -126,6 +127,8 @@ func (UserApi) RegisterUserEmailView(c *gin.Context) {
 		res.FailWithMsg("邮箱登录失败", c)
 		return
 	}
+	// 登录日志
+	user_service.NewUserService(u).UserLogin(c)
 
 	v := RegisterEmailResponse{Token: token}
 	res.OKWithData(v, c)

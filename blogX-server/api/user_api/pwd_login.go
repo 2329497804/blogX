@@ -4,6 +4,7 @@ import (
 	"github.com/2329497804/blogX-server/common/res"
 	"github.com/2329497804/blogX-server/global"
 	"github.com/2329497804/blogX-server/models"
+	"github.com/2329497804/blogX-server/service/user_service"
 	"github.com/2329497804/blogX-server/utils/jwts"
 	"github.com/2329497804/blogX-server/utils/pwd"
 	"github.com/gin-gonic/gin"
@@ -49,6 +50,8 @@ func (UserApi) PWDLoginApi(c *gin.Context) {
 		res.FailWithMsg("登录失败", c)
 		return
 	}
+	// 登录日志
+	user_service.NewUserService(m).UserLogin(c)
 
 	v := PWDLoginResponse{Token: token}
 	res.OKWithData(v, c)
