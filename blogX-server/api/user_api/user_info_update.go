@@ -112,3 +112,33 @@ func (UserApi) UserInfoUpdateView(c *gin.Context) {
 	}
 	res.OKWithMsg("用户信息修改成功", c)
 }
+
+type AdminUserInfoUpdateRequest struct {
+	UserID   uint           `json:"user_id" binding:"required"`
+	Nickname *string        `json:"nickname" s-u:"nickname"`
+	Avatar   *string        `json:"avatar" s-u:"avatar"`
+	Abstract *string        `json:"abstract" s-u:"abstract"`
+	Role     *enum.RoleType `json:"role" binding:"oneof=1 2 3" s-u:"role"`
+}
+
+func (UserApi) AdminUserInfoUpdateView(c *gin.Context) {
+	var req AdminUserInfoUpdateRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		res.FailWithError(err, c)
+		return
+	}
+
+	userMap := mps.StructToMap(req, "s-u")
+	var u models.UserModel
+	if err := global.DB.Take(&u, req.UserID).Error; err != nil {
+		res.FailWithMsg("用户不存在", c)
+		return
+	}
+
+	if err := global.DB.Model(&u).Updates(userMap).Error; err != nil {
+		res.FailWithMsg("用户信息修改失败", c)
+		return
+	}
+
+	res.OKWithMsg("用户信息修改成功", c)
+}

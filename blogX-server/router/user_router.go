@@ -12,6 +12,7 @@ func UserRouter(r *gin.RouterGroup) {
 	app := api.App.UserApi
 
 	r.PUT("", middleware.AuthMiddleware, app.UserInfoUpdateView)
+	r.PUT("/admin", middleware.AdminMiddleware, app.AdminUserInfoUpdateView)
 	r.POST("/login", middleware.CaptchaMiddleware, app.PWDLoginApi)
 	r.GET("/login", middleware.AuthMiddleware, app.UserLoginListView)
 	r.GET("/detail", middleware.AuthMiddleware, app.UserDetailView)
