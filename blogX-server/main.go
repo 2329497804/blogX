@@ -17,6 +17,7 @@ func main() {
 	global.DB = core.InitDB()
 	global.Redis = core.InitRedis()
 	global.CaptchaStore = base64Captcha.NewMemoryStore(10240, 5*time.Minute)
+	global.ESClient = core.ESConnect()
 
 	flags.Run()
 

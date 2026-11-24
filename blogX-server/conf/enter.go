@@ -13,4 +13,5 @@ type Config struct {
 	QQ     QQ     `yaml:"qq"`
 	QiNiu  QiNiu  `yaml:"qiniu"`
 	AI     AI     `yaml:"ai"`
+	ES     ES     `yaml:"es"`
 }

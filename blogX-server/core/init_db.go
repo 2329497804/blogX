@@ -12,8 +12,8 @@ import (
 
 func InitDB() *gorm.DB {
 
-	dc := global.Config.DB
-	dc1 := global.Config.DB1
+	dc := global.Config.DB   // 读
+	dc1 := global.Config.DB1 // 写
 
 	// 连接数据库
 	db, err := gorm.Open(mysql.Open(dc.DSN()), &gorm.Config{
@@ -36,8 +36,8 @@ func InitDB() *gorm.DB {
 		//读写库不为空，注册读写分离配置
 		err := db.Use(dbresolver.Register(dbresolver.Config{
 			Sources:  []gorm.Dialector{mysql.Open(dc1.DSN())}, // 写
-			Replicas: []gorm.Dialector{mysql.Open(dc.DSN())}, // 读
-			Policy: dbresolver.RandomPolicy{},
+			Replicas: []gorm.Dialector{mysql.Open(dc.DSN())},  // 读
+			Policy:   dbresolver.RandomPolicy{},
 		}))
 		if err != nil {
 			logrus.Fatalf("读写配置错误: %s", err)
