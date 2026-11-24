@@ -3,6 +3,7 @@ package user_api
 import (
 	"github.com/2329497804/blogX-server/common/res"
 	"github.com/2329497804/blogX-server/global"
+	"github.com/2329497804/blogX-server/middleware"
 	"github.com/2329497804/blogX-server/models"
 	"github.com/2329497804/blogX-server/service/user_service"
 	"github.com/2329497804/blogX-server/utils/jwts"
@@ -20,11 +21,13 @@ type PWDLoginResponse struct {
 }
 
 func (UserApi) PWDLoginApi(c *gin.Context) {
-	var req PWDLoginRequest
+	/*var req PWDLoginRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		res.FailWithError(err, c)
 		return
-	}
+	}*/
+	req := middleware.GetBindReq[PWDLoginRequest](c)
+
 	if !global.Config.Site.Login.UsernamePWDLogin {
 		res.FailWithMsg("站点未启用用户名密码登录", c)
 	}
