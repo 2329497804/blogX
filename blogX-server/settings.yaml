@@ -7,21 +7,20 @@ log:
     app: blogX-server
     dir: logs
 db:
-    user: root
-    password: "123456"
-    host: 192.168.179.111
-    port: 3307
-    db: blogx
-    debug: false
-    source: mysql
-db1:
-    user: root
-    password: "123456"
-    host: 192.168.179.111
-    port: 3306
-    db: blogx
-    debug: false
-    source: mysql
+    -   user: root
+        password: "123456"
+        host: 192.168.179.111
+        port: 3306
+        db: blogx
+        debug: false
+        source: mysql
+    -   user: root
+        password: "123456"
+        host: 192.168.179.111
+        port: 3307
+        db: blogx
+        debug: false
+        source: mysql
 es:
     url: "http://192.168.179.111:9200"
     username:

@@ -11,9 +11,12 @@ import (
 )
 
 func InitDB() *gorm.DB {
+	dbs := global.Config.DB
+	if len(dbs) == 0 {
+		logrus.Fatalf("未配置数据库")
+	}
 
-	dc := global.Config.DB   // 读
-	dc1 := global.Config.DB1 // 写
+	dc := global.Config.DB[0] // 写库
 
 	// 连接数据库
 	db, err := gorm.Open(mysql.Open(dc.DSN()), &gorm.Config{
@@ -32,11 +35,15 @@ func InitDB() *gorm.DB {
 	sqlDB.SetConnMaxLifetime(time.Hour) // SetConnMaxLifetime 设置了可以重新使用连接的最大时间。
 	logrus.Infof("init db success")
 
-	if !dc1.IsEmpty() {
+	if len(dbs) > 1 {
 		//读写库不为空，注册读写分离配置
+		readList := make([]gorm.Dialector, 0, len(dbs)-1)
+		for _, v := range dbs[1:] {
+			readList = append(readList, mysql.Open(v.DSN()))
+		}
 		err := db.Use(dbresolver.Register(dbresolver.Config{
-			Sources:  []gorm.Dialector{mysql.Open(dc1.DSN())}, // 写
-			Replicas: []gorm.Dialector{mysql.Open(dc.DSN())},  // 读
+			Sources:  []gorm.Dialector{mysql.Open(dc.DSN())}, // 写
+			Replicas: readList,                               // 读
 			Policy:   dbresolver.RandomPolicy{},
 		}))
 		if err != nil {
