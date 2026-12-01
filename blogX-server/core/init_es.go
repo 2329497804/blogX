@@ -8,11 +8,11 @@ import (
 
 func ESConnect() *elastic.Client {
 	ec := global.Config.ES
-
-	url := ec.URL
-	if url == "" {
+	if ec.Addr == "" {
 		return nil
 	}
+
+	url := ec.URL()
 	uname := ec.Username
 	pwd := ec.Password
 	client, err := elastic.NewClient(

@@ -25,3 +25,7 @@ func (d DB) IsEmpty() bool {
 	}
 	return false
 }
+
+func (d DB) Addr() string {
+	return fmt.Sprintf("%s:%d", d.Host, d.Port)
+}

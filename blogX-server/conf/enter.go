@@ -13,4 +13,5 @@ type Config struct {
 	QiNiu  QiNiu  `yaml:"qiniu"`
 	AI     AI     `yaml:"ai"`
 	ES     ES     `yaml:"es"`
+	River  River  `yaml:"river"`
 }

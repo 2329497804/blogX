@@ -22,9 +22,28 @@ db:
         debug: false
         source: mysql
 es:
-    url: "http://192.168.179.111:9200"
+    addr: 192.168.179.111:9200
+    is_https:
     username:
     password:
+river:
+    enable: true
+    server_id: 1001
+    flavor: mysql
+    data_dir: "./es/data"
+    source:
+        -   schema: blogx
+            tables:
+                -   article_models
+    rule:
+        -   schema: blogx
+            table: article_models
+            index: article_index
+            type: _doc
+            field:
+                tag_list: tag_list,list
+    bulk_size: 128
+
 jwt:
     expire: 72
     secret: xxx

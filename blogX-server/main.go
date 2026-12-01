@@ -21,6 +21,8 @@ func main() {
 
 	flags.Run()
 
+	core.InitMysqlES()
+
 	//启动Web程序
 	router.Run()
 }
